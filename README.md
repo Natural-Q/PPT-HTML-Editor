@@ -2,6 +2,8 @@
 
 > Give any AI-generated HTML (especially viewport-based PPT decks) a **visual editable version** — open in browser, tweak by hand, export a clean copy. Built as an AI coding skill: a toolbox plus the model's judgment, not a fixed program.
 
+English | [简体中文](README.zh-CN.md)
+
 ## The problem it solves
 
 When an AI generates an HTML file — a slide deck, a landing page, a doc — the user often wants to fine-tune it: nudge a title up, shrink a card, fix a font weight. But the only way to do that is go back to the AI, describe the change, iterate. That's slow for tiny tweaks.
