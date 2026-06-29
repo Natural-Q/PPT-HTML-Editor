@@ -1,4 +1,4 @@
-# PPT-HTML-Editor
+# NQ-PPT-HTML-Editor
 
 > 给 AI 生成的 HTML（尤其是基于视口单位的 PPT 幻灯片）生成一个**可视化编辑版**——浏览器打开就能改，改完导出纯净版。它是一个 AI coding skill：工具箱 + 大模型的判断力，不是固定程序。
 
@@ -8,7 +8,7 @@
 
 AI 生成 HTML 文件后——一个 PPT、一个落地页、一个文档——用户经常想自己微调：标题往上挪一点、卡片缩小、字号调粗。但唯一的办法是回到 AI，描述改动，等它改，反复迭代。为了改一个字号的来回沟通，太慢了。
 
-**PPT-HTML-Editor** 把这个 HTML 变成一个*可自己编辑*的文件：双击打开，在浏览器里可视化编辑（选中/拖拽/面板改），点导出，拿回一个纯净版本。不用碰代码，不用为每个标点符号找 AI。
+**NQ-PPT-HTML-Editor** 把这个 HTML 变成一个*可自己编辑*的文件：双击打开，在浏览器里可视化编辑（选中/拖拽/面板改），点导出，拿回一个纯净版本。不用碰代码，不用为每个标点符号找 AI。
 
 ## 为什么不直接用现成的 HTML 编辑器？
 
@@ -68,8 +68,8 @@ node build-editable.js deck.html deck-editable.html mydeck
 ### 不用 AI，独立使用
 
 ```bash
-git clone https://github.com/Natural-Q/PPT-HTML-Editor.git
-cd PPT-HTML-Editor
+git clone https://github.com/Natural-Q/NQ-PPT-HTML-Editor.git
+cd NQ-PPT-HTML-Editor
 node build-editable.js path/to/your.html your-editable.html yourfile
 # 用 Chrome/Edge 打开 your-editable.html
 ```
@@ -91,7 +91,7 @@ node build-editable.js path/to/your.html your-editable.html yourfile
 ## 项目结构
 
 ```
-PPT-HTML-Editor/
+NQ-PPT-HTML-Editor/
 ├── SKILL.md                ← AI 触发说明 + 工作流（skill 的大脑）
 ├── build-editable.js       ← 构建脚本：原始 HTML + 编辑器资源 → 可编辑版
 ├── assets/

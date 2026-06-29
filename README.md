@@ -1,4 +1,4 @@
-# PPT-HTML-Editor
+# NQ-PPT-HTML-Editor
 
 > Give any AI-generated HTML (especially viewport-based PPT decks) a **visual editable version** — open in browser, tweak by hand, export a clean copy. Built as an AI coding skill: a toolbox plus the model's judgment, not a fixed program.
 
@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 When an AI generates an HTML file — a slide deck, a landing page, a doc — the user often wants to fine-tune it: nudge a title up, shrink a card, fix a font weight. But the only way to do that is go back to the AI, describe the change, iterate. That's slow for tiny tweaks.
 
-**PPT-HTML-Editor** turns that HTML into a *self-editable* file: double-click, edit visually in the browser (select / drag / panel), click Export, get a clean version back. No code, no AI round-trip for every comma.
+**NQ-PPT-HTML-Editor** turns that HTML into a *self-editable* file: double-click, edit visually in the browser (select / drag / panel), click Export, get a clean version back. No code, no AI round-trip for every comma.
 
 ## Why not just use an existing HTML editor?
 
@@ -68,8 +68,8 @@ You then open `deck-editable.html` in Chrome/Edge and edit visually.
 ### Standalone (without an AI)
 
 ```bash
-git clone https://github.com/<you>/PPT-HTML-Editor.git
-cd PPT-HTML-Editor
+git clone https://github.com/<you>/NQ-PPT-HTML-Editor.git
+cd NQ-PPT-HTML-Editor
 node build-editable.js path/to/your.html your-editable.html yourfile
 # open your-editable.html in Chrome/Edge
 ```
@@ -91,7 +91,7 @@ node build-editable.js path/to/your.html your-editable.html yourfile
 ## Project layout
 
 ```
-PPT-HTML-Editor/
+NQ-PPT-HTML-Editor/
 ├── SKILL.md                ← AI trigger description + workflow (the skill's brain)
 ├── build-editable.js       ← Builder: original HTML + assets → editable version
 ├── assets/

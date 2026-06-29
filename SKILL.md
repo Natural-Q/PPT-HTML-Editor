@@ -1,5 +1,5 @@
 ---
-name: PPT-HTML-Editor
+name: NQ-PPT-HTML-Editor
 description: >
   给已生成的静态 HTML（尤其 PPT 幻灯片，也含落地页/文档/原型）生成一个"可视化编辑版"——
   让用户在浏览器里直接可视化微调：选中元素改文字、改字号字重颜色行高字间距、拖动移动位置、
@@ -13,7 +13,7 @@ description: >
   CMS 后台、生成全新的 HTML（那是别的 skill 的活）、修改 JSON/CSV 等非 HTML 文件。
 ---
 
-# PPT-HTML-Editor
+# NQ-PPT-HTML-Editor
 
 Generate a **visual-editable version** of any static HTML file. The user opens the generated file in a
 browser and gets a full visual editor immediately (no hotkeys to enter): select elements, edit text, drag
@@ -47,7 +47,7 @@ toolbox (`build-editable.js` + `assets/`) provides tested components; you apply 
 ## Toolbox layout
 
 ```
-PPT-HTML-Editor/                    （skill 根目录）
+NQ-PPT-HTML-Editor/                    （skill 根目录）
 ├── SKILL.md                        ← 本文件（触发说明 + 工作流）
 ├── build-editable.js               ← 构建脚本：原始HTML + 编辑器资源 → 可编辑版
 ├── assets/
