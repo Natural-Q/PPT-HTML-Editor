@@ -1,14 +1,41 @@
+<div align="center">
+
 # NQ-PPT-HTML-Editor
 
-> Give any AI-generated HTML (especially viewport-based PPT decks) a **visual editable version** — open in browser, tweak by hand, export a clean copy. Built as an AI coding skill: a toolbox plus the model's judgment, not a fixed program.
+**Give any AI-generated HTML a visual editor — open in a browser, tweak by hand, export a clean copy.**
 
-English | [简体中文](README.zh-CN.md)
+An AI coding skill: a toolbox *plus* the model's judgment, not a fixed program.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-36%2F36-brightgreen.svg)](#testing)
+
+**English** | [简体中文](README.zh-CN.md)
+
+</div>
+
+---
+
+<p align="center">
+  <img src="docs/demo.png" alt="NQ-PPT-HTML-Editor in action — editing a slide visually" width="100%">
+</p>
+
+> *Above: a generated slide deck opened in the editor. Click to select, double-click to edit text, drag to move, tweak everything from the right-side property panel, then hit **Export** for a clean copy.*
 
 ## The problem it solves
 
 When an AI generates an HTML file — a slide deck, a landing page, a doc — the user often wants to fine-tune it: nudge a title up, shrink a card, fix a font weight. But the only way to do that is go back to the AI, describe the change, iterate. That's slow for tiny tweaks.
 
 **NQ-PPT-HTML-Editor** turns that HTML into a *self-editable* file: double-click, edit visually in the browser (select / drag / panel), click Export, get a clean version back. No code, no AI round-trip for every comma.
+
+## ✨ Features at a glance
+
+- 🖱️ **Click-select · double-click-edit · drag-move** — true WYSIWYG editing inside the browser
+- 🔢 **Full property panel** — font size / weight / color / line-height / letter-spacing, plus position & dimensions, each with number box + slider + arrow keys (hold `Shift` for big steps)
+- 📑 **Built for slide decks** — fixed 16:9 canvas with `◀ ▶` page navigation
+- 🧩 **Duplicate / delete / reorder** components from the panel
+- 💾 **Export clean HTML** — one click (`Ctrl+S`) strips every trace of the editor
+- 🔒 **base64 storage** — GLSL shaders, inline scripts, special characters never break the structure
+- 🤖 **Designed as an AI skill** — toolbox + judgment, adapts to any HTML form
 
 ## Why not just use an existing HTML editor?
 
@@ -34,18 +61,17 @@ This project's solutions are hard-won:
 ┌──────────────────────────────────────────────────────────┐
 │  xxx-editable.html (self-contained, double-click to run) │
 │                                                          │
-│  <div data-source="base64原始HTML">   ← 原始内容        │
-│  <script> serializer.js              ← 保存/清理逻辑     │
-│  <script> editor.js                  ← 编辑器主逻辑      │
-│  <style>  editor.css                 ← 面板/工具栏视觉   │
-│  <script> autoEnter()                ← 打开即进入编辑    │
+│  <div data-source="base64 original HTML">  ← source      │
+│  <script> serializer.js                    ← save/clean  │
+│  <script> editor.js                        ← editor core │
+│  <style>  editor.css                       ← panel/toolbar│
+│  <script> autoEnter()                      ← edit on load│
 │                                                          │
 │  ┌─────────────────────────┐  ┌──────────────┐          │
-│  │ iframe (16:9 PPT 画布)   │  │ 属性面板      │          │
-│  │ 单击选中 · 双击改字       │  │ 字号/颜色/宽高 │          │
-│  │ 拖动移动                 │  │ 滑动条/上下键  │          │
+│  │ iframe (16:9 PPT canvas) │  │ property panel│          │
+│  │ click · dbl-click · drag │  │ size/color/W·H│          │
 │  └─────────────────────────┘  └──────────────┘          │
-│  [导出纯净版]  [全屏预览]                                 │
+│  [Export clean]  [Fullscreen preview]                    │
 └──────────────────────────────────────────────────────────┘
 ```
 
@@ -55,7 +81,7 @@ This project's solutions are hard-won:
 
 This is designed as a **Claude Code / ZCode / Cursor skill**. Drop the folder into your skill directory, then ask your AI:
 
-> "把 `deck.html` 弄成可编辑的" / "make `deck.html` editable"
+> "make `deck.html` editable"
 
 The AI reads your HTML, analyzes it, and runs:
 
@@ -68,7 +94,7 @@ You then open `deck-editable.html` in Chrome/Edge and edit visually.
 ### Standalone (without an AI)
 
 ```bash
-git clone https://github.com/<you>/NQ-PPT-HTML-Editor.git
+git clone https://github.com/Natural-Q/NQ-PPT-HTML-Editor.git
 cd NQ-PPT-HTML-Editor
 node build-editable.js path/to/your.html your-editable.html yourfile
 # open your-editable.html in Chrome/Edge
@@ -76,17 +102,17 @@ node build-editable.js path/to/your.html your-editable.html yourfile
 
 ## What the user can do in the editor
 
-| 操作 | 方式 |
-|------|------|
-| 改文字 | 双击元素（不全选，方向键移光标改单字） |
-| 字号 / 字重 / 颜色 / 行高 / 字间距 | 面板数字框 + 滑动条 + 上下键（Shift 大幅） |
-| 改位置 | 拖元素本体 / 面板"位置"数字 |
-| 改宽高 | 面板"尺寸"数字 + 滑动条 |
-| 复制 / 删除 / 调换组件 | 面板按钮 |
-| 翻页（PPT） | 工具栏 ◀ ▶ |
-| 导出纯净版 | 点按钮 / Ctrl+S |
-| 全屏预览 | 点按钮，ESC / 关闭按钮退出 |
-| 撤销 | Ctrl+Z |
+| Action | How |
+|--------|------|
+| Edit text | Double-click element (arrow keys move cursor; edit single chars) |
+| Font size / weight / color / line-height / letter-spacing | Panel number box + slider + arrow keys (`Shift` = big step) |
+| Move | Drag the element / panel "position" numbers |
+| Resize | Panel "dimensions" number box + slider |
+| Duplicate / delete / reorder components | Panel buttons |
+| Page nav (PPT) | Toolbar `◀ ▶` |
+| Export clean copy | Click button / `Ctrl+S` |
+| Fullscreen preview | Click button; `ESC` / close button to exit |
+| Undo | `Ctrl+Z` |
 
 ## Project layout
 
@@ -98,6 +124,8 @@ NQ-PPT-HTML-Editor/
 │   ├── editor.js           ← Editor logic (autoEnter / export / preview / editing)
 │   ├── editor.css          ← Panel / toolbar styling
 │   └── serializer.js       ← Save/clean logic (state-machine id injection + validation)
+├── docs/
+│   └── demo.png            ← Editor screenshot
 ├── tests/
 │   ├── test-serializer.js  ← Node tests for serializer (36 assertions, run after any change)
 │   └── fixtures/           ← Sample HTML files (PPT + webpage)
@@ -111,7 +139,7 @@ The serializer (save logic) is the most bug-prone part. It has a Node test suite
 
 ```bash
 node tests/test-serializer.js
-# Expect: 🎉 全部通过 (通过 36/36)
+# Expect: 🎉 all passed (36/36)
 ```
 
 Covers: id injection (skips script/style), style patch, text patch, remove, duplicate, multi-element mixed patches, round-trip byte-identity, validation, real PPT sample.
